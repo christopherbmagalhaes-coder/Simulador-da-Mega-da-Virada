@@ -1,61 +1,113 @@
-🍀 Simulador da Mega da Virada
+```markdown
+# 🍀 Simulador da Mega da Virada
 
-Quanto tempo e dinheiro seriam necessários para acertar a Mega-Sena? Este projeto usa o método de Monte Carlo para simular concursos e comparar o resultado com a probabilidade teórica. Tem interface web (Flask) e versão para terminal (Rich).
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Web-000000?logo=flask&logoColor=white)
+![Rich](https://img.shields.io/badge/Rich-Terminal-green)
+![Status](https://img.shields.io/badge/Prop%C3%B3sito-Educativo-yellow)
 
-Funcionalidades
-Volante clicável com 60 dezenas (apostas de 6 a 20)
-Surpresinha de 6 dezenas na versão web
-Parada na Quina, na Sena ou em 2.000.000 de concursos
-Custo acumulado e tempo estimado em anos
-Quadras, Quinas e Senas: esperado × obtido
-Top 5 dezenas mais sorteadas
-Botão para limpar os resultados
-Tecnologias
+Quanto tempo e dinheiro seriam necessários para acertar a Mega-Sena? Este projeto utiliza o **método de Monte Carlo** para simular concursos e comparar os resultados obtidos com a probabilidade teórica exata.
 
-Python 3.10+, Flask, Jinja2, HTML, CSS e Rich.
+Conta com **interface web** (Flask) e **versão para terminal** (Rich), reaproveitando exatamente a mesma lógica matemática e de simulação.
 
-Como rodar
-bash
+> ⚠️ **Aviso educativo:** projeto sem vínculo com a Caixa Econômica Federal. Não prevê resultados nem aumenta suas chances de ganhar. Cada sorteio é independente e a loteria tem expectativa matemática negativa.
+
+![Capa do projeto Simulador da Mega da Virada](exemplo/capa.png)
+
+## ✨ Funcionalidades
+
+- Volante clicável com **60 dezenas** (apostas de 6 a 20 números)
+- Opção de **Surpresinha** (6 dezenas aleatórias) na versão web
+- Critérios de parada: **Quina**, **Sena** ou limite de **2.000.000 de concursos**
+- Cálculo de **custo acumulado** e **tempo estimado em anos**
+- Comparativo **esperado × obtido** para Quadras, Quinas e Senas
+- Ranking com as **Top 5 dezenas mais sorteadas** na simulação
+- Botão para limpar e reiniciar os resultados
+
+## 📸 Exemplos
+
+| Interface web inicial | Simulação em andamento | Código e terminal |
+| :---: | :---: | :---: |
+| ![Interface web inicial](exemplo/1.png) | ![Resultado da simulação](exemplo/2.png) | ![Terminal com Rich](exemplo/4.png) |
+
+## 🛠️ Tecnologias
+
+- **Python 3.10+** (lógica matemática com `math.comb` e comparação rápida via `set`)
+- **Flask** e **Jinja2** (servidor e renderização web)
+- **HTML** e **CSS** (interface e volante interativo)
+- **Rich** (tabelas, cores e painel no terminal)
+
+## 🚀 Como rodar
+
+Clone o repositório e instale as dependências:
+
+```bash
+git clone [https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada.git](https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada.git)
+cd Simulador-da-Mega-da-Virada
 pip install -r requirements.txt
 
-No Windows, se pip ou python não forem reconhecidos, use py -m pip e py.
+```
 
-Versão web
+> **Dica (Windows):** se `pip` ou `python` não forem reconhecidos, use `py -m pip` e `py`.
 
-bash
+### 🌐 Versão web
+
+```bash
 python app.py
 
-Abra no navegador o endereço mostrado no terminal.
+```
 
-Versão terminal
+Depois, abra no navegador o endereço exibido no terminal (normalmente `http://127.0.0.1:5000`).
 
-bash
+### 💻 Versão terminal
+
+```bash
 python simulador_mega.py
 python simulador_mega.py --demo --seed 2027
 
-Outras opções: --sena (só para na Sena) e --completo (roda até o limite).
+```
 
-Estrutura
-├── app.py               # rotas Flask
-├── simulador_mega.py    # regras, matemática, simulação e terminal
-├── requirements.txt
-├── templates/index.html
-└── static/style.css
+| Opção | Descrição |
+| --- | --- |
+| `--demo` | Executa uma demonstração rápida |
+| `--seed <número>` | Define a semente aleatória para reproduzir o mesmo resultado |
+| `--sena` | Para a simulação apenas ao acertar a Sena |
+| `--completo` | Roda até atingir o limite máximo de concursos |
 
-A versão web reaproveita a mesma lógica da versão de terminal.
+## 📁 Estrutura do projeto
 
-A matemática
+```text
+├── app.py               # Rotas e integração com Flask
+├── simulador_mega.py    # Regras, matemática, simulação e interface terminal (Rich)
+├── requirements.txt     # Dependências do projeto
+├── exemplo/             # Capturas de tela e capa do README
+├── templates/
+│   └── index.html       # Página principal (volante e resultados)
+└── static/
+    └── style.css        # Estilização da interface web
 
-Há C(60, 6) = 50.063.860 resultados possíveis. A chance de exatamente k acertos apostando n dezenas é:
+```
 
-P(k) = C(n, k) × C(60 − n, 6 − k) / C(60, 6)
+## 📐 A matemática por trás
 
-Uma aposta com n dezenas custa o equivalente a C(n, 6) apostas simples.
+O total de resultados possíveis na Mega-Sena é dado pela combinação simples:
 
-Premissas
+$$C(60, 6) = 50.063.860$$
 
-Aposta simples a R$ 6,00 e 3 sorteios por semana, ajustáveis em ConfigSimulacao. A mesma aposta é repetida em todos os concursos, sem correção pela inflação. Parar no primeiro prêmio alto distorce a frequência observada.
+A probabilidade exata de obter exatamente $k$ acertos apostando $n$ dezenas é:
 
-⚠️ Aviso educativo
+$$P(k) = \frac{C(n, k) \times C(60 - n, 6 - k)}{C(60, 6)}$$
 
-Projeto educativo, sem vínculo com a Caixa. Não prevê resultados nem aumenta suas chances. Cada sorteio é independente e a loteria tem expectativa matemática negativa.
+O custo de uma aposta com $n$ dezenas equivale ao custo de $C(n, 6)$ apostas simples.
+
+## ⚙️ Premissas da simulação
+
+* **Aposta simples:** R$ 6,00
+* **Frequência:** 3 sorteios por semana
+* Todos os parâmetros podem ser ajustados diretamente em `ConfigSimulacao` no arquivo `simulador_mega.py`.
+* A mesma aposta é repetida em todos os concursos, sem correção pela inflação.
+* Interromper a simulação no primeiro prêmio alto distorce a frequência observada em relação à média teórica.
+
+```
+
+```
