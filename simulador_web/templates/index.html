@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador da Mega da Virada</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Simulador da Mega da Virada</h1>
+  <p>Marque de 6 a 20 dezenas e veja quanto custaria perseguir a sorte.</p>
+</header>
+<main>
+  <form method="post" class="volante">
+    {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+    <fieldset>
+      <legend>Suas dezenas</legend>
+      {% for d in range(1, 61) %}
+      <label><input type="checkbox" name="dezena" value="{{ d }}" {% if d in marcadas %}checked{% endif %}><span>{{ '%02d' % d }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <label class="criterio">Parar quando
+      <select name="criterio">
+        {% for valor, texto in [('5', 'acertar a Quina'), ('6', 'acertar a Sena'), ('limite', 'chegar a 2 milhões de concursos')] %}
+        <option value="{{ valor }}" {% if criterio == valor %}selected{% endif %}>{{ texto }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="botoes">
+      <button name="acao" value="simular">Simular minhas dezenas</button>
+      <button name="acao" value="surpresinha" class="secundario">Simular Surpresinha</button>
+      <a href="{{ url_for('index') }}" class="limpar">Limpar resultados</a>
+    </div>
+    <small>A simulação pode levar alguns segundos.</small>
+  </form>
+
+  <section aria-live="polite">
+  {% if r %}
+    <p class="frase">Foram <b>{{ r.res.total|inteiro }}</b> concursos, <b>{{ r.anos|inteiro }} anos</b> de jogo e <b>{{ r.custo|reais }}</b> gastos.</p>
+
+    <h2>Melhor sorteio: {{ r.res.melhor_acertos }} acertos</h2>
+    <div class="bolas">
+      {% for d in r.res.melhor_sorteio %}<span class="{{ 'acerto' if d in marcadas }}">{{ '%02d' % d }}</span>{% endfor %}
+    </div>
+
+    <h2>Teoria e simulação</h2>
+    <div class="rolagem"><table>
+      <tr><th>Faixa</th><th>Chance teórica</th><th>Esperado</th><th>Obtido</th></tr>
+      {% for nome, umem, esperado, obtido in r.faixas %}
+      <tr><td>{{ nome }}</td><td>1 em {{ umem|inteiro }}</td><td>{{ ('%.2f' % esperado).replace('.', ',') }}</td><td>{{ obtido }}</td></tr>
+      {% endfor %}
+    </table></div>
+
+    <h2>Dezenas mais sorteadas</h2>
+    <p>{% for d, vezes in r.top5 %}<b>{{ '%02d' % d }}</b> ({{ vezes|inteiro }}x){{ ', ' if not loop.last }}{% endfor %}</p>
+
+    <p class="alerta">Para a Sena, a espera média com esta aposta é de <b>{{ r.sena_anos|inteiro }} anos</b> e <b>{{ r.sena_custo|reais }}</b>.</p>
+  {% else %}
+    <p class="frase">A chance de uma aposta de 6 dezenas acertar a Sena é de 1 em 50.063.860.</p>
+    <p>Marque seu volante e simule para ver os resultados aqui.</p>
+  {% endif %}
+  </section>
+</main>
+<footer>Projeto educativo, sem vínculo com a Caixa. Considera aposta simples a {{ cfg.valor_aposta_simples|reais }} e {{ cfg.sorteios_por_semana }} sorteios por semana. Não prevê resultados.</footer>
+</body>
+</html>
