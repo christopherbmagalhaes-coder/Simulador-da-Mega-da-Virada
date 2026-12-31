@@ -1,3 +1,4 @@
+Markdown
 # 🍀 Simulador da Mega da Virada
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -11,7 +12,7 @@ Conta com **interface web** (Flask) e **versão para terminal** (Rich), reaprove
 
 > ⚠️ **Aviso educativo:** projeto sem vínculo com a Caixa Econômica Federal. Não prevê resultados nem aumenta suas chances de ganhar. Cada sorteio é independente e a loteria tem expectativa matemática negativa.
 
-![Capa do projeto Simulador da Mega da Virada](exemplo/capa.png)
+![Capa do projeto Simulador da Mega da Virada](simulador_web/exemplo/4.jpeg)
 
 ## ✨ Funcionalidades
 
@@ -27,7 +28,7 @@ Conta com **interface web** (Flask) e **versão para terminal** (Rich), reaprove
 
 | Interface web inicial | Simulação em andamento | Código e terminal |
 | :---: | :---: | :---: |
-| ![Interface web inicial](exemplo/1.png) | ![Resultado da simulação](exemplo/2.png) | ![Terminal com Rich](exemplo/4.png) |
+| ![Interface web inicial](simulador_web/exemplo/1.png) | ![Resultado da simulação](simulador_web/exemplo/2.png) | ![Terminal com Rich](simulador_web/exemplo/4.jpeg) |
 
 ## 🛠️ Tecnologias
 
