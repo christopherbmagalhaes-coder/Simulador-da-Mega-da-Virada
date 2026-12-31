@@ -107,5 +107,5 @@ O custo de uma aposta com $n$ dezenas equivale ao custo de $C(n, 6)$ apostas sim
 
 📄 Consulte também o [Aviso de Uso e Responsabilidade](DISCLAIMER.md).
 ```
-📄 Consulte também o [Aviso de Uso e Responsabilidade](DISCLAIMER.md).
+https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada/blob/main/DISCLAIMER.md
 ```
