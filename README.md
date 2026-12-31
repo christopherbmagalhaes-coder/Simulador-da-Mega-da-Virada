@@ -106,5 +106,5 @@ O custo de uma aposta com $n$ dezenas equivale ao custo de $C(n, 6)$ apostas sim
 * Interromper a simulação no primeiro prêmio alto distorce a frequência observada em relação à média teórica.
 
 ```
-
+📄 Consulte também o [Aviso de Uso e Responsabilidade](DISCLAIMER.md).
 ```
