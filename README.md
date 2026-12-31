@@ -1,4 +1,3 @@
-Markdown
 # 🍀 Simulador da Mega da Virada
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -12,7 +11,7 @@ Conta com **interface web** (Flask) e **versão para terminal** (Rich), reaprove
 
 > ⚠️ **Aviso educativo:** projeto sem vínculo com a Caixa Econômica Federal. Não prevê resultados nem aumenta suas chances de ganhar. Cada sorteio é independente e a loteria tem expectativa matemática negativa.
 
-![Capa do projeto Simulador da Mega da Virada](simulador_web/exemplo/4.jpeg)
+![Capa do projeto Simulador da Mega da Virada](simulador_web/exempro/4.jpeg)
 
 ## ✨ Funcionalidades
 
@@ -28,7 +27,7 @@ Conta com **interface web** (Flask) e **versão para terminal** (Rich), reaprove
 
 | Interface web inicial | Simulação em andamento | Código e terminal |
 | :---: | :---: | :---: |
-| ![Interface web inicial](simulador_web/exemplo/1.png) | ![Resultado da simulação](simulador_web/exemplo/2.png) | ![Terminal com Rich](simulador_web/exemplo/4.jpeg) |
+| ![Interface web inicial](simulador_web/exempro/1.png) | ![Resultado da simulação](simulador_web/exempro/2.png) | ![Terminal com Rich](simulador_web/exempro/3.png) |
 
 ## 🛠️ Tecnologias
 
@@ -42,7 +41,7 @@ Conta com **interface web** (Flask) e **versão para terminal** (Rich), reaprove
 Clone o repositório e instale as dependências:
 
 ```bash
-git clone [https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada.git](https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada.git)
+git clone https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada.git
 cd Simulador-da-Mega-da-Virada
 pip install -r requirements.txt
 
