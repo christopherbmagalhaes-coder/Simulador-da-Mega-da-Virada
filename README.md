@@ -1,4 +1,3 @@
-```markdown
 # 🍀 Simulador da Mega da Virada
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -45,8 +44,6 @@ Clone o repositório e instale as dependências:
 git clone [https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada.git](https://github.com/christopherbmagalhaes-coder/Simulador-da-Mega-da-Virada.git)
 cd Simulador-da-Mega-da-Virada
 pip install -r requirements.txt
-
-```
 
 > **Dica (Windows):** se `pip` ou `python` não forem reconhecidos, use `py -m pip` e `py`.
 
