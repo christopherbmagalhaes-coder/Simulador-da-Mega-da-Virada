@@ -25,7 +25,7 @@ Conta com **interface web** (Flask) e **versão para terminal** (Rich), reaprove
 
 ## 📸 Exemplos
 
-| Interface web inicial | Simulação em andamento | Código e terminal |
+| Interface web inicial | Simulação em andamento | Simulação da Interface |
 | :---: | :---: | :---: |
 | ![Interface web inicial](simulador_web/exempro/1.png) | ![Resultado da simulação](simulador_web/exempro/2.png) | ![Terminal com Rich](simulador_web/exempro/3.png) |
 
